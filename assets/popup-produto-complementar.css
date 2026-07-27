@@ -1,0 +1,220 @@
+/* =====================================
+   Popup de produto complementar
+===================================== */
+
+.popup-complementar {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.popup-complementar.is-visible {
+  display: flex;
+}
+
+.popup-complementar__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(2px);
+}
+
+.popup-complementar__conteudo {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 390px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 26px 24px 22px;
+  background: #ffffff;
+  color: #202020;
+  border-radius: 16px;
+  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.28);
+  animation: popupComplementarEntrada 0.25s ease;
+}
+
+@keyframes popupComplementarEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.popup-complementar__fechar {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #333333;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.popup-complementar__confirmacao {
+  margin: 0 38px 15px 0;
+  color: #00B27A;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.popup-complementar__titulo {
+  margin: 0;
+  color: #444444;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.popup-complementar__subtitulo {
+  margin: 8px 0 20px;
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.popup-complementar__produto {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.popup-complementar__imagem {
+  display: block;
+  width: 100%;
+  height: 125px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+}
+
+.popup-complementar__nome {
+  display: block;
+  margin-bottom: 8px;
+  color: #202020;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.popup-complementar__preco {
+  margin: 0 0 12px;
+  color: #00B27A;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.popup-complementar__informacoes label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#popup-complementar-variante {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #d8d8d8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 13px;
+}
+
+.popup-complementar__botao-principal,
+.popup-complementar__botao-secundario {
+  width: 100%;
+  min-height: 49px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.popup-complementar__botao-principal {
+  border: 1px solid #08a5d5;
+  background: #08a5d5;
+  color: #ffffff;
+}
+
+.popup-complementar__botao-secundario {
+  margin-top: 9px;
+  border: 1px solid #08a5d5;
+  background: #ffffff;
+  color: #0789b2;
+}
+
+.popup-complementar__botao-principal:hover,
+.popup-complementar__botao-secundario:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.popup-complementar__botao-principal:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+body.popup-complementar-aberto {
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .popup-complementar {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .popup-complementar__conteudo {
+    max-width: none;
+    max-height: 88vh;
+    padding: 23px 18px 18px;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .popup-complementar__titulo {
+    font-size: 21px;
+  }
+
+  .popup-complementar__produto {
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .popup-complementar__imagem {
+    height: 105px;
+  }
+
+  .popup-complementar__nome {
+    font-size: 15px;
+  }
+
+  .popup-complementar__preco {
+    font-size: 19px;
+  }
+}

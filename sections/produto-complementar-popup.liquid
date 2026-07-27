@@ -1,0 +1,132 @@
+{% assign produto_complementar = product.metafields.custom.produto_complementar.value %}
+
+{% if produto_complementar != blank and produto_complementar.available %}
+  {% assign variante_complementar = produto_complementar.selected_or_first_available_variant %}
+
+  <div
+    id="popup-produto-complementar"
+    class="popup-complementar"
+    data-produto-principal-id="{{ product.id }}"
+    aria-hidden="true"
+  >
+    <div
+      class="popup-complementar__overlay"
+      data-fechar-popup-complementar
+    ></div>
+
+    <div
+      class="popup-complementar__conteudo"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="popup-complementar-titulo"
+    >
+      <button
+        type="button"
+        class="popup-complementar__fechar"
+        data-fechar-popup-complementar
+        aria-label="Fechar"
+      >
+        ×
+      </button>
+
+      <p class="popup-complementar__confirmacao">
+       Produto adicionado ao carrinho!
+      </p>
+
+      <h2
+        id="popup-complementar-titulo"
+        class="popup-complementar__titulo"
+      >
+        Aproveite essa oferta
+      </h2>
+
+      <p class="popup-complementar__subtitulo">
+        Aproveite para adicionar este produto complementar ao seu pedido.
+      </p>
+
+      <div class="popup-complementar__produto">
+        {% if produto_complementar.featured_image %}
+          <a href="{{ produto_complementar.url }}">
+            {{
+              produto_complementar.featured_image
+              | image_url: width: 400
+              | image_tag:
+                class: 'popup-complementar__imagem',
+                loading: 'lazy',
+                alt: produto_complementar.title
+            }}
+          </a>
+        {% endif %}
+
+        <div class="popup-complementar__informacoes">
+          <a
+            href="{{ produto_complementar.url }}"
+            class="popup-complementar__nome"
+          >
+            {{ produto_complementar.title }}
+          </a>
+
+          <p
+            id="popup-complementar-preco"
+            class="popup-complementar__preco"
+          >
+            {{ variante_complementar.price | money }}
+          </p>
+
+          {% unless produto_complementar.has_only_default_variant %}
+            <label for="popup-complementar-variante">
+              Escolha uma opção:
+            </label>
+
+            <select id="popup-complementar-variante">
+              {% for variante in produto_complementar.variants %}
+                {% if variante.available %}
+                  <option
+                    value="{{ variante.id }}"
+                    data-preco="{{ variante.price | money | escape }}"
+                  >
+                    {{ variante.title }}
+                  </option>
+                {% endif %}
+              {% endfor %}
+            </select>
+          {% else %}
+            <input
+              id="popup-complementar-variante"
+              type="hidden"
+              value="{{ variante_complementar.id }}"
+            >
+          {% endunless %}
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="popup-complementar-adicionar"
+        class="popup-complementar__botao-principal"
+      >
+        Adicionar ao carrinho
+      </button>
+
+      <button
+        type="button"
+        class="popup-complementar__botao-secundario"
+        data-fechar-popup-complementar
+      >
+        Ver o carrinho
+      </button>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Popup complementar",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Popup complementar"
+    }
+  ]
+}
+{% endschema %}
