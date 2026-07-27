@@ -1,6 +1,15 @@
-# Shopify Complementary Product Popup
+# 🛍️ Shopify Complementary Product Popup
 
 Um pop-up inteligente para recomendação de produtos complementares em lojas Shopify.
+
+![Demonstração do pop-up](screenshots/popup-desktop.png)
+
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?logo=javascript&logoColor=black)
+![Shopify](https://img.shields.io/badge/Shopify-Liquid-95BF47?logo=shopify&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-Responsive-1572B6?logo=css3&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Concluído-success)
+
+---
 
 ## 📌 Sobre o projeto
 
