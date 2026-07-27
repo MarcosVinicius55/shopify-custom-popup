@@ -62,11 +62,13 @@ shopify-complementary-product-popup
 
 ### Desktop
 
-*(adicione aqui posteriormente uma imagem da loja)*
+![Demonstração do pop-up no desktop](screenshots/popup-desktop.png)
 
 ### Mobile
 
-*(adicione aqui posteriormente o vídeo do funcionamento)*
+O vídeo de demonstração está disponível em:
+
+[Assistir à demonstração no celular](demo/mobile-demo.MP4)
 
 ---
 
